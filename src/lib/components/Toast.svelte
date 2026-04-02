@@ -81,7 +81,28 @@
 
 <div bind:this={popover} id="myPopover" class="my-popover" popover>
 	{#if displayedToast}
-		<button onclick={closePopover}>Close</button>
+		<div class="button-wrapper">
+			<button
+				type="button"
+				class="clickable-icon-wrapper"
+				onclick={closePopover}
+				aria-label="Dismiss notification"
+			>
+				<svg
+					class="close-icon"
+					viewBox="0 0 100 100"
+					xmlns="http://www.w3.org/2000/svg"
+					aria-hidden="true"
+					focusable="false"
+				>
+					<!-- The Outer Circle -->
+					<circle class="bg-circle" cx="50" cy="50" r="45" />
+
+					<!-- The X (using one path for both lines) -->
+					<path class="x-mark" d="M35,35 L65,65 M65,35 L35,65" />
+				</svg>
+			</button>
+		</div>
 		<h2>{displayedToast.title}</h2>
 		<p>{displayedToast.message}</p>
 		<!-- <div bind:this={progressContainer} id="popover-progress" class="popover-progress" hidden>

@@ -1,0 +1,27 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  aria-hidden="true"
+  class="icon-circle-x"
+>
+  <style>
+    .icon-circle-x__ring {
+      stroke: var(--icon-circle-stroke, currentColor);
+      fill: var(--icon-circle-fill, none);
+    }
+
+    .icon-circle-x__mark {
+      stroke: var(--icon-x-stroke, currentColor);
+    }
+  </style>
+
+  <circle class="icon-circle-x__ring" cx="12" cy="12" r="9" stroke-width="2" />
+  <path
+    class="icon-circle-x__mark"
+    d="M9 9l6 6M15 9l-6 6"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

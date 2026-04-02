@@ -4,9 +4,9 @@ body {
 
 :root {
   --base-hue: 310deg;
-  --container-padding: 1.5em;
+  --container-padding: 2.5em;
   --dialog-margin-inline: var(--container-padding);
-  --dialog-padding: 1.5em;
+  --dialog-padding: .5em;
   --dialog-width: 25em;
   --dialog-radius: 0.75em;
   --popover-radius: 0.5em;
@@ -67,3 +67,40 @@ body {
     transition: width 0.1s linear;
     float: right; 
   }
+
+.button-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.5rem;
+}
+
+button.clickable-icon-wrapper {
+  all: unset;
+  cursor: pointer;  
+}
+
+.close-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.bg-circle {
+  fill: #e0e0e0;
+  stroke: #333;
+  stroke-width: 4;
+}
+
+.x-mark {
+  stroke: #ff0000;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+/* Change color on hover */
+.close-icon:hover .bg-circle {
+  fill: #333;
+}
+
+.close-icon:hover .x-mark {
+  stroke: #fff;
+}

@@ -1,42 +1,77 @@
-# sv
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+This repo provides a simple Toast component for SvelteKit. A simple $state rune provides a queue into which toast content is assigned. An $effect rune in the Toast component (which changes no state) displays the toast. 
 
-## Creating a project
+Builds used
+- Svelte 5.54
+- Sveltekit 2.50.2
 
-If you're seeing this, you've probably already done this step. Congrats!
+The toast-installation.md for installation instructions.
 
-```sh
-# create a new project
-npx sv create my-app
+# Toast Component Usage
+
+The toast system has three parts: the `Toast` component, the `toastStore`, and the `EmailToastCargo` type.
+
+## 1. Mount the component once in your layout
+
+Add `<Toast />` to your root layout so it is available across all pages. It renders as a native popover and manages its own visibility.
+
+```svelte
+<!-- src/routes/+layout.svelte -->
+<script>
+  import Toast from '$lib/components/Toast.svelte';
+</script>
+
+{@render children()}
+<Toast />
 ```
 
-To recreate this project with the same configuration:
+## 2. Define your toast payload
 
-```sh
-# recreate this project
-pnpm dlx sv@0.13.2 create --template minimal --types ts --add prettier eslint mcp="ide:claude-code,vscode+setup:remote" --install pnpm toast-ii
+Each toast requires an `EmailToastCargo` object with four fields:
+
+```ts
+import type { EmailToastCargo } from '$lib/actionTypes';
+
+const cargo: EmailToastCargo = {
+  title: 'Download link on its way',      // Displayed as the toast heading
+  message: 'A link was emailed to you.', // Displayed as the toast body
+  email: 'user@example.com',             // The email address involved
+  persona: 'DOWNLOAD'                    // 'DOWNLOAD' | 'CONTACT_US'
+};
 ```
 
-## Developing
+## 3. Trigger a toast
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Import `toastStore` and call `toastStore.add(cargo)` from any page or component:
 
-```sh
-npm run dev
+```svelte
+<script>
+  import { toastStore } from '$lib/toastStore.svelte';
+  import type { EmailToastCargo } from '$lib/actionTypes';
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+  const cargo: EmailToastCargo = { ... };
+
+  function showToast() {
+    toastStore.add(cargo);
+  }
+</script>
+
+<button onclick={showToast}>Notify me</button>
 ```
 
-## Building
+## Behavior
 
-To create a production version of your app:
+| Feature | Detail |
+|---|---|
+| **Queueing** | Multiple `toastStore.add()` calls queue toasts; they display one at a time |
+| **Auto-close** | Toasts close automatically after `AUTO_CLOSE_SECONDS` (currently 40s) |
+| **Manual close** | User can dismiss early via the close (✕) button |
+| **Dismiss** | On close (either way), `toastStore.dismiss()` removes the toast from the queue and the next queued toast appears |
 
-```sh
-npm run build
+## Adding a new `persona`
+
+To support a new toast category, add a value to the `ToastPersona` union in `src/lib/actionTypes.ts`:
+
+```ts
+export type ToastPersona = 'DOWNLOAD' | 'CONTACT_US' | 'YOUR_NEW_TYPE';
 ```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.

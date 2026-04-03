@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import { toastStore } from '$lib/toastStore.svelte';
-	import { type EmailToastCargo } from '$lib/actionTypes';
+	import { toastStore } from '$lib/scripts/toastStore.svelte';
+	import { type EmailToastCargo } from '$lib/types/actionTypes';
 
 	const userEmail = 'rp@asna.com';
 
@@ -31,10 +31,10 @@
 </script>
 
 <a href="/">Goto root</a><br />
-
-This is page 2 -- download products page.
-
 <br />
+This page shows a few toasts in action.
+
+<br /><br />
 <button onclick={showDownloadEmailToast}>Show download email toast</button>
-<br />
+<br /><br />
 <button onclick={showContactUsEmailToast}>Show contact us email toast</button>

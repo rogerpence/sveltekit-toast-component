@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { toastStore } from '$lib/toastStore.svelte';
+	import { toastStore } from '$lib/scripts/toastStore.svelte';
 
 	const AUTO_CLOSE_SECONDS = 4; // Change this value for different auto-close durations
 	const PROGRESS_REFRESH_MS = 30; // Milliseconds between progress bar updates
@@ -79,8 +79,21 @@
 	});
 </script>
 
-<div bind:this={popover} id="myPopover" class="my-popover" popover>
+<div
+	bind:this={popover}
+	id="myPopover"
+	class="my-popover"
+	popover
+	role="group"
+	aria-labelledby="toast-title"
+	aria-describedby="toast-message"
+>
 	{#if displayedToast}
+		<div class="toast-message" role="status" aria-atomic="true">
+			<h2 id="toast-title">{displayedToast.title}</h2>
+			<p id="toast-message">{displayedToast.message}</p>
+		</div>
+
 		<div class="button-wrapper">
 			<button
 				type="button"
@@ -95,18 +108,10 @@
 					aria-hidden="true"
 					focusable="false"
 				>
-					<!-- The Outer Circle -->
 					<circle class="bg-circle" cx="50" cy="50" r="45" />
-
-					<!-- The X (using one path for both lines) -->
 					<path class="x-mark" d="M35,35 L65,65 M65,35 L35,65" />
 				</svg>
 			</button>
 		</div>
-		<h2>{displayedToast.title}</h2>
-		<p>{displayedToast.message}</p>
-		<!-- <div bind:this={progressContainer} id="popover-progress" class="popover-progress" hidden>
-			<div bind:this={progressBar} class="popover-progress-bar"></div>
-		</div> -->
 	{/if}
 </div>

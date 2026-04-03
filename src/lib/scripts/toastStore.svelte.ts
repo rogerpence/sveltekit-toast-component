@@ -1,4 +1,4 @@
-import type { EmailToastCargo } from '$lib/actionTypes';
+import type { EmailToastCargo } from '$lib/types/actionTypes';
 
 let queue = $state<EmailToastCargo[]>([]);
 
